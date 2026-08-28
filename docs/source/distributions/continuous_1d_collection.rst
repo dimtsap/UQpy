@@ -322,17 +322,18 @@ The :class:`.TruncatedNormal` class is imported using the following command:
 
 _______
 
-Uniform
-"""""""
+Triangular
+""""""""""
 
-Uniform distribution having probability density function
+Triangular distribution having probability density function
 
-.. math:: f(x|a, b) = \dfrac{1}{b-a}
+.. math:: f(x|a,b,c) = \begin{cases} \dfrac{2(x-a)}{(b-a)(c-a)} & \text{for } a \le x \le c \\ \dfrac{2(b-x)}{(b-a)(b-c)} & \text{for } c < x \le b \\ 0 & \text{otherwise} \end{cases}
 
-where :math:`a=loc` and :math:`b=loc+scale`
 
-The :class:`.Uniform` class is imported using the following command:
+where :math:`loc=a` and :math:`scale=b-a` and `c_scipy=(c-a)/(b-a)`
 
->>> from UQpy.distributions.collection.Uniform import Uniform
+The :class:`.Triangular` class is imported using the following command:
 
-.. autoclass:: UQpy.distributions.collection.Uniform
+>>> from UQpy.distributions.collection.Triangular import Triangular
+
+.. autoclass:: UQpy.distributions.collection.Triangular
